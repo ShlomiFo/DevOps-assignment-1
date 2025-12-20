@@ -1,17 +1,19 @@
 replicaCount: 2
 
 image:
-  repository: 487509570044.dkr.ecr.us-east-1.amazonaws.com/demo-app-repo:latest       # <--- replace with your image repo
-  tag: latest                        # <--- replace with your image tag
-  pullPolicy: IfNotPresent
+  repository: 487509570044.dkr.ecr.us-east-1.amazonaws.com/demo-app-repo
+  tag: latest
+  pullPolicy: Always
 
 service:
   port: 80
-  targetPort: 5000                   # Flask container port (change if different)
+  targetPort: 5000   # Flask container port
   type: ClusterIP
 
-env: []                              # - name: DB_USER / value: foo
-
+env:
+  - name: FLASK_RUN_HOST
+    value: "0.0.0.0"
+               # e.g., - name: DB_USER / value: foo
 resources:
   limits:
     cpu: 500m
@@ -36,14 +38,14 @@ livenessProbe:
 
 ingress:
   enabled: true
+  ingressClassName: alb
   annotations:
-    kubernetes.io/ingress.class: alb
     alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/subnets: subnet-01e1cdeece062956c # replace with your public subnet IDs
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
-    # Optional healthcheck path for ALB:
     alb.ingress.kubernetes.io/healthcheck-path: /health
-  host: ""                             # leave empty for ALB DNS; set to app.example.com if you have a domain
+  host: ""               # leave empty for ALB DNS; set to app.example.com if you have a domain
   path: "/*"
 
 autoscaling:
