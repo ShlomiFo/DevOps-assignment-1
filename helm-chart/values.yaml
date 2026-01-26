@@ -14,11 +14,12 @@ env:
   - name: FLASK_RUN_HOST
     value: "0.0.0.0"
                # e.g., - name: DB_USER / value: foo
+
 resources:
-  limits:
-    cpu: 500m
-    memory: 512Mi
   requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
     cpu: 100m
     memory: 128Mi
 

@@ -1,6 +1,9 @@
 resource "aws_vpc" "this" {
   cidr_block = var.cidr
   tags       = merge(var.tags, { Name = var.name })
+
+  enable_dns_support   = true
+  enable_dns_hostnames = true
 }
 
 resource "aws_internet_gateway" "gw" {
@@ -10,15 +13,30 @@ resource "aws_internet_gateway" "gw" {
 
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.this.id
-  cidr_block              = var.public_cidr
-  availability_zone       = "us-east-1b"
+  cidr_block              = var.public_cidr_d
+  availability_zone       = "us-east-1d"
+  map_public_ip_on_launch = true
+  tags = merge(var.tags, { Name = "${var.name}-public" })
+}
+
+resource "aws_subnet" "public" {
+  vpc_id                  = aws_vpc.this.id
+  cidr_block              = var.public_cidr_c
+  availability_zone       = "us-east-1c"
   map_public_ip_on_launch = true
   tags = merge(var.tags, { Name = "${var.name}-public" })
 }
 
 resource "aws_subnet" "private" {
   vpc_id            = aws_vpc.this.id
-  cidr_block        = var.private_cidr
+  cidr_block        = var.private_cidr_a
+  availability_zone = "us-east-1b"
+  tags = merge(var.tags, { Name = "${var.name}-private" })
+}
+
+resource "aws_subnet" "private" {
+  vpc_id            = aws_vpc.this.id
+  cidr_block        = var.private_cidr_b
   availability_zone = "us-east-1a"
   tags = merge(var.tags, { Name = "${var.name}-private" })
 }
@@ -78,7 +96,12 @@ resource "aws_route" "private_nat" {
 }
 
 # Associate private subnet with private route table
-resource "aws_route_table_association" "private_assoc" {
-  subnet_id      = aws_subnet.private.id
+resource "aws_route_table_association" "private_a_assoc" {
+  subnet_id      = aws_subnet.private_a.id
+  route_table_id = aws_route_table.private.id
+}
+
+resource "aws_route_table_association" "private_b_assoc" {
+  subnet_id      = aws_subnet.private_b.id
   route_table_id = aws_route_table.private.id
 }
