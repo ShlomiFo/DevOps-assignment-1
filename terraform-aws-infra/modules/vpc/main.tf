@@ -11,7 +11,7 @@ resource "aws_internet_gateway" "gw" {
   tags   = merge(var.tags, { Name = "${var.name}-igw" })
 }
 
-resource "aws_subnet" "public" {
+resource "aws_subnet" "public_2" {
   vpc_id                  = aws_vpc.this.id
   cidr_block              = var.public_cidr_d
   availability_zone       = "us-east-1d"
@@ -19,7 +19,7 @@ resource "aws_subnet" "public" {
   tags = merge(var.tags, { Name = "${var.name}-public" })
 }
 
-resource "aws_subnet" "public" {
+resource "aws_subnet" "public_1" {
   vpc_id                  = aws_vpc.this.id
   cidr_block              = var.public_cidr_c
   availability_zone       = "us-east-1c"
@@ -27,14 +27,14 @@ resource "aws_subnet" "public" {
   tags = merge(var.tags, { Name = "${var.name}-public" })
 }
 
-resource "aws_subnet" "private" {
+resource "aws_subnet" "private_2" {
   vpc_id            = aws_vpc.this.id
   cidr_block        = var.private_cidr_a
   availability_zone = "us-east-1b"
   tags = merge(var.tags, { Name = "${var.name}-private" })
 }
 
-resource "aws_subnet" "private" {
+resource "aws_subnet" "private_1" {
   vpc_id            = aws_vpc.this.id
   cidr_block        = var.private_cidr_b
   availability_zone = "us-east-1a"
