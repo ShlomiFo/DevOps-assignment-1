@@ -13,11 +13,6 @@ output "eks_cluster_certificate_authority_data" {
   value       = module.eks.cluster_certificate_authority_data
 }
 
-output "ecr_repository_url" {
-  description = "ECR repository URL"
-  value       = module.ecr.repository_url
-}
-
 output "eks_cluster_role_arn" {
   description = "IAM Role ARN used by EKS control plane"
   value       = module.eks.cluster_role_arn
@@ -28,10 +23,22 @@ output "eks_node_role_arn" {
   value       = module.eks.node_role_arn
 }
 
-output "public_subnet_id" {
-  value = module.vpc.public_subnet_id
+output "ecr_repository_url" {
+  description = "ECR repository URL"
+  value       = module.ecr.repository_url
 }
 
-output "private_subnet_id" {
-  value = module.vpc.private_subnet_id
+output "vpc_id" {
+  description = "VPC ID"
+  value       = module.vpc.vpc_id
+}
+
+output "public_subnet_ids" {
+  description = "Public subnet IDs"
+  value       = module.vpc.public_subnet_ids
+}
+
+output "private_subnet_ids" {
+  description = "Private subnet IDs"
+  value       = module.vpc.private_subnet_ids
 }

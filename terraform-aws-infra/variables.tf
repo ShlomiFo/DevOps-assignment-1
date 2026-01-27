@@ -19,12 +19,12 @@ variable "vpc_cidr" {
   default = "10.0.0.0/19"
 }
 
-variable "public_subnet_cidr_c" {
+variable "public_subnet_cidr_a" {
   type    = string
   default = "10.0.64.0/19"
 }
 
-variable "public_subnet_cidr_d" {
+variable "public_subnet_cidr_b" {
   type    = string
   default = "10.0.96.0/19"
 }
